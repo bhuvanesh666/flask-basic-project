@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>about</h1>
+
+    <form action="{{url_for('getmethod')}}" method="get">
+        <input type="text" name="name" placeholder="enter the name">
+        <input type="text" name="age" placeholder="enter the age">
+        <input type="submit">
+    </form>
+    <h2>post</h2>
+
+     <form action="{{url_for('postmethod')}}" method="post">
+        <input type="text" name="name" placeholder="enter the name">
+        <input type="text" name="age" placeholder="enter the age">
+        <input type="submit">
+    </form>
+
+   
+    <h1>delete</h1>
+    <form action="{{url_for('deletes')}}" method="get">
+       <input type="text" name="name" placeholder="enter the name for delete">
+       <input type="submit">
+    </form>
+     <h2>{{msg}}</h2>
+
+     <h1>update</h1>
+    <form action="{{url_for('updates')}}" method="get">
+       <input type="text" name="name" placeholder="enter the name for update">
+       <input type="text" name="age" placeholder="enter the age for update">
+       <input type="submit">
+    </form>
+     <h3>{{msg}}</h3>
+</body>
+</html>

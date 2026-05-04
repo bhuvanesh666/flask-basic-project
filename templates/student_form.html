@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Form</title>
+</head>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #f4f7f6;
+    }
+
+    h1, h2 {
+        color: #333;
+    }
+
+    form {
+        background: #ffffff;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+    }
+
+    input[type="text"] {
+        display: block;
+        width: 95%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    input[type="submit"], button {
+        background-color: #28a745;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    input[type="submit"]:hover, button:hover {
+        background-color: #218838;
+    }
+
+    /* Style for the Delete button specifically */
+    form[action="/delete"] input[type="submit"] {
+        background-color: #dc3545;
+    }
+    form[action="/delete"] input[type="submit"]:hover {
+        background-color: #c82333;
+    }
+</style>
+
+<body>
+
+    <h1>Student Profile Form</h1>
+
+    <!-- INSERT using GET -->
+    <h2>Insert Student (GET)</h2>
+    <form action="/insert_get" method="get">
+        <input type="text"   name="name"   placeholder="Name">
+        <input type="text"   name="age"    placeholder="Age">
+        <input type="text"   name="degree" placeholder="Degree">
+        <input type="text"   name="city"   placeholder="City">
+        <input type="submit" value="Insert (GET)">
+    </form>
+
+    <!-- INSERT using POST -->
+    <h2>Insert Student (POST)</h2>
+    <form action="/insert_post" method="post">
+        <input type="text"   name="name"   placeholder="Name">
+        <input type="text"   name="age"    placeholder="Age">
+        <input type="text"   name="degree" placeholder="Degree">
+        <input type="text"   name="city"   placeholder="City">
+        <input type="submit" value="Insert (POST)">
+    </form>
+
+    <!-- DELETE -->
+    <h2>Delete Student</h2>
+    <form action="/delete" method="get">
+        <input type="text"   name="name"   placeholder="Name to delete">
+        <input type="submit" value="Delete">
+    </form>
+
+    <!-- UPDATE -->
+    <h2>Update Student</h2>
+    <form action="/update" method="get">
+        <input type="text"   name="name"   placeholder="Name to update">
+        <input type="text"   name="age"    placeholder="New Age">
+        <input type="text"   name="degree" placeholder="New Degree">
+        <input type="text"   name="city"   placeholder="New City">
+        <input type="submit" value="Update">
+    </form>
+
+    <!-- Message display -->
+    {% if msg %}
+        <h3 style="color: green;">{{ msg }}</h3>
+    {% endif %}
+
+    <br>
+    <button onclick="window.location.href='/viewall'">View All Students</button>
+   
+
+</body>
+</html>

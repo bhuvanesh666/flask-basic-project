@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+<form action="{{url_for('search')}}" method="get">
+    <input type="text" name="name" placeholder="enter the name">
+    <input type="submit">
+
+</form>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>age</th>
+        </tr>
+        {% for i in data %}
+        <tr>
+            <td>{{i[0]}}</td>
+            <td>{{i[1]}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
